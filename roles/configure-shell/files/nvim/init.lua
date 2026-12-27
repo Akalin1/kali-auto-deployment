@@ -12,8 +12,8 @@ if vim.env.TMUX then
     copy = {
       -- tee to xsel too: VMware syncs xsel-written clipboard to Windows,
       -- while load-buffer -w sends OSC 52 to electerm/Alacritty.
-      ["+"] = { "bash", "-c", "tee >(xsel --clipboard --input 2>/dev/null) | tmux load-buffer -w -" },
-      ["*"] = { "bash", "-c", "tee >(xsel --clipboard --input 2>/dev/null) | tmux load-buffer -w -" },
+      ["+"] = { "bash", "-c", "d=$(cat; printf x); d=${d%x}; printf %s "$d" | tmux load-buffer -w -; printf %s "$d" | xsel --clipboard --input 2>/dev/null" },
+      ["*"] = { "bash", "-c", "d=$(cat; printf x); d=${d%x}; printf %s "$d" | tmux load-buffer -w -; printf %s "$d" | xsel --clipboard --input 2>/dev/null" },
     },
     paste = {
       ["+"] = { "tmux", "save-buffer", "-" },
