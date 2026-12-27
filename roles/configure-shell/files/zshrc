@@ -24,7 +24,7 @@ zinit snippet OMZP::command-not-found
 autoload -U compinit && compinit
 # New zsh inherits current directory
 zinit cdreplay -q
-# Customized zsh-syntax-highlighting
+# Customized zsh-syntax-highlighting (plugin loads last, declare assoc array first)
 typeset -A ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=red'
 ZSH_HIGHLIGHT_STYLES[path]='fg=blue'
@@ -36,6 +36,7 @@ setopt INTERACTIVE_COMMENTS
 autoload -Uz bracketed-paste-magic
 zle -N bracketed-paste bracketed-paste-magic
 ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(bracketed-paste)
+zle_highlight+=(paste:none)  # no white highlight box on pasted text
 
 # History Setting
 HISTSIZE=6000

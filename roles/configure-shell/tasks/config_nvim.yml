@@ -28,3 +28,12 @@
     force: true
     mode: '0644'
   become: false
+
+# Always sync plugin specs so LSP/treesitter migrations deploy too
+- name: Copying nvim plugin configs
+  ansible.builtin.copy:
+    src: files/nvim/lua/plugins/
+    dest: "{{ ansible_env.HOME }}/.config/nvim/lua/plugins/"
+    force: true
+    mode: '0644'
+  become: false

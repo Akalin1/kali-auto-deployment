@@ -3,10 +3,29 @@ vim.opt.termguicolors = true
 vim.opt.encoding = "utf-8"
 
 -- Clipboard
--- Inside tmux, yank via OSC 52 so it reaches the attached terminal
--- (Alacritty locally, electerm over SSH); outside tmux use xclip/wl-copy.
+-- Inside tmux, yank via tmux load-buffer -w: sets the tmux buffer and
+-- forwards OSC 52 to the attached terminal (Alacritty / electerm).
+-- A dict provider avoids depending on the "osc52" name (Neovim >= 0.10).
 if vim.env.TMUX then
-  vim.g.clipboard = "osc52"
+  vim.g.clipboard = {
+    name = "tmux-osc52",
+    copy = {
+      ["+"] = { "tmux", "load-buffer", "-w", "-" },
+      ["*"] = { "tmux", "load-buffer", "-w", "-" },
+    },
+    paste = {
+      ["+"] = { "tmux", "save-buffer", "-" },
+      ["*"] = { "tmux", "save-buffer", "-" },
+    },
+    cache_enabled = 1,
+  }
+elseif vim.env.SSH_TTY and vim.ui.clipboard and vim.ui.clipboard.osc52 then
+  local osc52 = vim.ui.clipboard.osc52
+  vim.g.clipboard = {
+    name = "osc52",
+    copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+    paste = { ["+"] = osc52.paste("+"), ["*"] = osc52.paste("*") },
+  }
 end
 vim.api.nvim_set_option("clipboard", "unnamedplus")
 
