@@ -33,6 +33,7 @@
       - fzf
       - tmux
       - xclip
+      - xsel
       - jq
       - pipx
       - golang

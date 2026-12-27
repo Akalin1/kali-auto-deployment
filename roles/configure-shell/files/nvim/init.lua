@@ -10,8 +10,10 @@ if vim.env.TMUX then
   vim.g.clipboard = {
     name = "tmux-osc52",
     copy = {
-      ["+"] = { "tmux", "load-buffer", "-w", "-" },
-      ["*"] = { "tmux", "load-buffer", "-w", "-" },
+      -- tee to xsel too: VMware syncs xsel-written clipboard to Windows,
+      -- while load-buffer -w sends OSC 52 to electerm/Alacritty.
+      ["+"] = { "bash", "-c", "tee >(xsel --clipboard --input 2>/dev/null) | tmux load-buffer -w -" },
+      ["*"] = { "bash", "-c", "tee >(xsel --clipboard --input 2>/dev/null) | tmux load-buffer -w -" },
     },
     paste = {
       ["+"] = { "tmux", "save-buffer", "-" },
