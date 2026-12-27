@@ -13,7 +13,6 @@ fi
 source "${ZINIT_HOME}/zinit.zsh"
 
 # Zinit Plugins
-zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 zinit light Aloxaf/fzf-tab
@@ -26,6 +25,7 @@ autoload -U compinit && compinit
 # New zsh inherits current directory
 zinit cdreplay -q
 # Customized zsh-syntax-highlighting
+typeset -A ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=red'
 ZSH_HIGHLIGHT_STYLES[path]='fg=blue'
 
@@ -33,7 +33,9 @@ ZSH_HIGHLIGHT_STYLES[path]='fg=blue'
 # Allow "#comments" in interactive shell
 setopt INTERACTIVE_COMMENTS
 # Avoid pasting command Auto execution
-#autoload -Uz bracketed-paste-magic
+autoload -Uz bracketed-paste-magic
+zle -N bracketed-paste bracketed-paste-magic
+ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(bracketed-paste)
 
 # History Setting
 HISTSIZE=6000
@@ -133,3 +135,6 @@ export no_proxy=127.0.0.1,localhost
 export https_proxy=http://192.168.10.1:10800
 export http_proxy=http://192.168.10.1:10800
 export all_proxy=socks5://192.168.10.1:10800
+
+# Load syntax highlighting last (wraps ZLE widgets defined above)
+zinit light zsh-users/zsh-syntax-highlighting

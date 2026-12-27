@@ -19,3 +19,12 @@
 # - name: Show
 #   debug:
 #     var: out
+
+# Always sync init.lua so clipboard fixes deploy to existing installs
+- name: Copying nvim init.lua
+  ansible.builtin.copy:
+    src: files/nvim/init.lua
+    dest: "{{ ansible_env.HOME }}/.config/nvim/init.lua"
+    force: true
+    mode: '0644'
+  become: false

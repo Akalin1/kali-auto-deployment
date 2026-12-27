@@ -32,6 +32,7 @@
       - gitleaks
       - trufflehog
       - neovim
+      - tree-sitter-cli
       - findomain
     state: present
   retries: 3

@@ -3,7 +3,11 @@ vim.opt.termguicolors = true
 vim.opt.encoding = "utf-8"
 
 -- Clipboard
--- Using the System Clipboard
+-- Inside tmux, yank via OSC 52 so it reaches the attached terminal
+-- (Alacritty locally, electerm over SSH); outside tmux use xclip/wl-copy.
+if vim.env.TMUX then
+  vim.g.clipboard = "osc52"
+end
 vim.api.nvim_set_option("clipboard", "unnamedplus")
 
 -- Sidebar

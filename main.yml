@@ -7,8 +7,8 @@
     GOPROXY: "https://goproxy.cn,direct"
   roles:
     #- configure-system
-    - install-tools
-    #- configure-shell
+    #- install-tools
+    - configure-shell
     #- install-docker
     #- configure-browser
     #- install-vscode

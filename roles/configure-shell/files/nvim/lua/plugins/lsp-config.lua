@@ -1,14 +1,14 @@
 return {
   {
     -- For installing and managing language servers
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
     config = function()
       require("mason").setup()
     end,
   },
   {
     -- Ensure that Mason installs the LSPs we need
-    "williamboman/mason-lspconfig.nvim",
+    "mason-org/mason-lspconfig.nvim",
     config = function()
       require("mason-lspconfig").setup({
         -- Ensure automatically installing any Language Server that don’t exist on system
@@ -18,7 +18,7 @@ return {
           "pyright",
           "bashls",
         },
-        automatic_installation = true,
+        automatic_enable = false, -- enabled manually below, after capabilities
       })
     end,
   },
@@ -29,18 +29,11 @@ return {
       -- Advertise cmp_nvim_lsp
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-      local lspconfig = require("lspconfig")
-      -- Enable the language server
-      lspconfig.lua_ls.setup({
-        -- Gets attached to a buffer
+      -- Neovim 0.11+ native LSP config (require("lspconfig") is deprecated)
+      vim.lsp.config("*", {
         capabilities = capabilities,
       })
-      lspconfig.pyright.setup({
-        capabilities = capabilities,
-      })
-      lspconfig.bashls.setup({
-        capabilities = capabilities,
-      })
+      vim.lsp.enable({ "lua_ls", "pyright", "bashls" })
 
       -- Key Binding
       vim.keymap.set(
@@ -64,3 +57,4 @@ return {
     end,
   },
 }
+

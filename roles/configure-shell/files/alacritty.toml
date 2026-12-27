@@ -39,7 +39,7 @@ save_to_clipboard = true
 hide_when_typing = false
 
 [[mouse.bindings]]
-action = "PasteSelection"
+action = "Paste"
 mouse = "Right"
 
 
